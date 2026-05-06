@@ -1,0 +1,17 @@
+** Pengenalan Kafka **
+- Kafka adalah salah satu aplikasi perantara (Message Broker) untuk kominikasi Messaging
+- Kafka juga sering disebut sebagai aplikasi distributed commit log atau distributed streaming platform
+- Kafka adalah aplikasi yang OpenSource dan menggunakan lisensi Apache 2.0, sehingga gratis digunakan untuk kebutuhan personal atau bisnis
+- Kafka adalah aplikasi Message Broker yang sangat populer, terutama di perusahaan-perusahaan besar
+- https://kafka.apache.org/
+
+** Kenapa Kafka? **
+- Scalable Kafka dikenal mampu menerima penambahan beban dengan baik. Oleh karena itu banyak sekali perusahaan besar menggunakan Kafka
+- High Performance, Kafka dikenal memiliki performa yang baik dan cepat. Kafka pertama kali dibuat di perusahaan Linkedin dengan tujuan untuk menangani performa yang baik, karena Message Broker yang sebelumnya digunakan tidak bisa menangani banyak data yang dikelola Linkedin
+- Persistance, Kafka menyimpan data di Disk, yang artinya data akan selalu aman ketika terjadi kegagalan pada penerima data, dengan begitu kita tidak perlu takut terjadi masalah ketika data gagal diproses oleh penerima
+
+** Ekosistem **
+- Kafka adalah aplikasi yang sudah banyak digunakan dan sangat populer, oleh karena itu kita tidak perlu takut lagi dengan ekosistem pendukungnya
+- Hampir semua teknologi yang kita gunakan bisa diintegrasikan dengan Kafka, misal Golang, Java, NodeJS, Python, dan lain-lain
+- Kafka juga banyak digunakan di Ekosistem Data, sehingga bisa diintegrasikan dengan baik di teknologi-teknologi ekosistem data, seperti Hadoop, Spark, Elasticsearch, dan lain-lain
+- Mempelajari Kafka, sangat berguna terutama untuk Backend Engineer atau Data Engineer

@@ -1,0 +1,32 @@
+** Consumer Group **
+- Saat Consumer membaca data dari Topic, maka Consumer perlu menentukan Consumer Group yang digunakan
+- Sebelumnya kita tidak menyebutkan Consumer Group yang kita gunakan, yang jika tidak disebutkan, secara otomatis akan dibuatkan baru oleh Kafka
+- Namun pada kenyataanynya saat membuat aplikasi, Consumer Group pasti akan selalu kita sebutkan
+- Biasanya Consumer Group kebanyakan menggunakan nama aplikasi ayng menjadi Consumer nya
+
+** Tanpa Menyebutkan Consumer Group **
+- Jika tanpa menyebutkan Consumer Group, secara otomatis akan dibutkan Consumer Group baru
+- Dan saat membaca data dari Topic, Kafka hanya akan memberikan data ke Consumer dengan Consumer Group secara unik, artinya tidak akan diberikan dua kali ke Consumer yang menggunakan Consumer Group yang sama
+- Jika Consumer Group selalu berbeda-beda, maka secara otomatis data akan diterima berkali-kali
+- Kita liat contohnya, misal Payment akan menjadi Consumer dari Message Order, namun Paymenr tidak menggunakan Consumer Group
+
+** Tanpa Consumer Group **
+
+** Menggunakan Consumer Group **
+- Jika Consumer menggunakan Consumer Group, maka Consumer-Consumer yang menggunakan Consumer Group yang sama akan dianggap satu kesatuan
+- Oleh karena itu, data tidak akan dikirim berkali-kali ke semua Consumer, melainkan hanya sekali ke Consumer Group (Consumer akan dipilih dari Consumer Group yang sama)
+- Dengan begitu, kita tidak akan menerima data berkali-kali
+
+** Menggunakan Consumer Group **
+
+** Menggunakan Consumer Group **
+- Saat kita menggunakan Console Consumer, jika kita ingin menggunakan Consumer Group, kita bisa gunakan perintah :
+- kafka-console-consumer.sh  --bootstrap-server <host:port> --topic <string> --group <string> --from-beginning
+
+** Latihan **
+- Silahkan coba jalankan lebih dari satu Consumer dengan Consumer Group sama, dan kirim Message ke topic tersebut. Pastikan hanya satu Consumer yang mendapatkan data
+- Coba matikan Consumer yang sebelumnya menerima data, lalu coba kirim lagi data baru. Pastikan Consumer lainnya secara otomatis mendapatkan data baru tersebut
+
+** NOTE **
+- Kasus tanpa Consumer Group, misal kita menjalankan aplikasi Consumer ke 3 server, maka semua Consumer akan membaca apakah ada data di Topic nya jika ada maka data nya akan dikiriman ke 3 Consumer, padahal semua consumer itu sama satu kesatuan
+- Jadi ketika nanti kita mengirim data dari Producer ke Topic maka data akan di consume oleh satu Consumer di Consumer Group yang sama. Tapi proses consume nya tidak secara bergantian, nah kita bisa membuat consumer secara bergantian itu namanya Partition

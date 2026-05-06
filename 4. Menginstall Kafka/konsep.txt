@@ -1,0 +1,31 @@
+** Download Kafka **
+- Untuk menginstall Kafka, kita perlu download distribution file Kafka terlebih dahulu
+- https://kafka.apache.org/downloads
+- Pastikan download file binary, bukan source code
+- Karena kafka dibuat menggunakan Java, jadi bisa dijalankan di sistem operasi apapun yang bisa menjalankan Java, seperti Windows, Mac, dan Linux
+
+** Exceutable File Kafka **
+- Kafka menyimpan semua executable file nya di folder bin (untuk Linux dan Mac), dan bin/windows (untuk Windows)
+- Kita bisa menggunakan file-file tersebut untuk mengoperasikan Kafka
+
+** File Konfigurasi **
+- Kafka sudah menyediakan file konfigurasi di file config/kraft/server.properties sebagai konfigurasi aplikasi Kafka dalam format properties file
+- Kita bisa mengubah isi konfigurasinya di file tersebut, namun untuk sekarang, default konfigurasi yang sudah tersedia sudah cukup untuk kita belajar
+- Perubahan konfigurasi sangat dibutuhkan ketika kita ingin membuat Kafka Cluster (lebih dari satu aplikasi Kafka yang berjalan), dimana materi itu akan kita bahas di kelas Kafka Scalability
+
+** Data Dictory **
+- Secara default, data Kafka akan disimpan di file /tmp/kraft-combined-logs
+- Folder itu jika di Linux atau di Mac, akan dihapus otomatis setelah restart, oleh karena itu direkomendasikan untuk diubah dengan mengubah konfigurasi log.dirs pada server.properties
+
+** Kode:log.dirs
+
+** Format Data Dictionary **
+- Untuk pertama kali, kita harus melakukan format data directory terlebih dahulu
+- Hal ini hanya dilakukan sekali saja ketika membuat data directory, tidak perlu dilakukan lagi selanjutnya
+- Kita bisa menggunakan file bin/kafka-storage.sh (Linux dan Mac) atau bin/windows/kafka-storage.bat (Windows)
+
+** Fortma Data Directory **
+
+** Menjalankan Kafka **
+- Untuk menjalanakn Kafka, kita bias menggunakan file bin/kafka-server-start.sh (Linux dan Mac) atau file bin/windows/kafka-server-start.bat (Windows)
+- Lalu diikuti dengan nama file konfigurasi di config/server.properties

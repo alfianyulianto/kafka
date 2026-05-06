@@ -1,0 +1,19 @@
+** Partition **
+- Saat kita membuat Topic, Kafka akan menyimpan data Topic tersebut dalam Partition. Dan jumlah Partition secara default adalah 1
+- Partition di Kafka, hanya bisa dibaca oleh 1 Consumer, disinilah jawaban kenapa data yang kita kirim di awal selalu diterima oleh 1 Consumer, tidak pernah berpindah ke Consumer yang lain, sampai Consumer tersebut dihentikan, baru data akan berpindah ke Consumer lainnya
+- Kafka, bisa menyimpan data Topic dalam beberapa Partisi
+- Dengan begitu, kita bisa membuat beberapa Consumer bekerja, karena ada cukup Partisi yang bisa dibaca oleh Consumer- Kita akan coba simulasikan bagaimana Consumer bekerja ketika jumlah Partisi ada banyak
+
+** Menambah Partion **
+- Secara default, saat kita membuat Topic, maka jumlah Partition hanya 1
+- Kita bisa menentukan jumlah Partition saat membuat Topic, atau mengubah jumlah Partition di Topic yang sudah kita buat
+- Untuk membuat Topic dengan Partition :
+- kafka-topics.sh --bootstrap-server <connection-string>:<port> --create --topic <string> --partitions <number>
+- Untuk mengubah Topic yang sudah dibuat :
+- kafka-topics.sh --bootstrap-server <connection-string>:<port> --alter --topic <string> --partitions <number>
+- Untuk melihat detail Topic yang sudah dibuat :
+- kafka-topics.sh --bootstrap-server <connection-string>:<port> --describe --topic <string>
+
+
+** NOTE **
+- Jadi satu Partition hanya boleh mengirim data ke satu Consumer saja, dia akan berpindah ke Consumer lain jika Consumer saat ini mati

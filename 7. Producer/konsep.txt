@@ -1,0 +1,15 @@
+** Producer **
+- Producer adalah pihak yang mengirim Message ke Kafka
+- Contoh pada kasus sebelumnya, aplikasi Order adalah Producer untuk Message Order
+- Kafka sendiri menyediakan aplikasi sederhana berbasis terminal untuk Producer, namun aplikasi ini hanya sederhana
+- Untuk praktek yang lebih komplek, kita akan coba simulasi di bagian akhir menggunakan bahasa pemrograman Golang, Java, dan NodeJs
+- Perlu diingat, setiap mengirim Message ke kafka, maka akan disimmpan di urutan paling akhir
+
+** Diagram Mengirim Data **
+
+** Console Producer **
+- Untuk mengirim data kita bisa menggunakan file kafka-console-producer.sh
+- kafka-console-producer.sh --bootstrap-server <host:port> --topic <string>
+
+** NOTE **
+- Key tidak wajib disi, Header juga tidak wajib diisi

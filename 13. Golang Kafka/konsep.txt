@@ -1,0 +1,12 @@
+** Golang Kafka **
+- Sekarang kita akan coba membuat aplikasi Consumer dan Producer menggunakan Golang
+
+** Membuat Project Consumer **
+- Buat folder belajar-golang-kafka-consumer
+- go mod init belajar-golang-kafka-consumer
+- go get github.com/confluentinc/confluent-kafka-go/v2/kafka
+
+** Membuat Project Producer **
+- Buat folder belajar-golang-kafka-producer
+- go mod init belajar-golang-kafka-producer
+- go get github.com/confluentinc/confluent-kafka-go/v2/kafka

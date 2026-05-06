@@ -1,0 +1,43 @@
+** Komunikasi Antar Aplikasi **
+- Saat kita membuat aplikasi, kita pasti melakukan komunikasi dengan aplikasi lain, paling sederhana misal aplikasi yang kita buat akan berkomunikasi dengan aplikasi seperti database
+- Komunikasi tersebut kita sebut dengan RPC (Remote Procedure Call)
+- Contoh protokol RPC yang sekarang sedang populer adalah RESTful API
+- Salah satu keuntungan menggunakan RPC adalah komunikasi bisa dilakukan secara synchronouse dan realtime
+
+** Contoh Kasus **
+- Misal kita membuat sistem toko online, dimana kita buat dalam banyak aplikasi
+- Ada aplikasi product, promo, shopping cart, order, logistic dan payment
+- Misal kita pelanggan melakukan pembelian, maka semua barang akan disimpan dalam shopping cart
+- Untuk mendapatkan informasi product dan promo yang sedang berjalan, maka shopping cart harus berkomunikasi dengan aplikasi product dan promo
+- Setelah barang di shopping cart akan dibeli, maka shopping cart akan mengirim semua data product ke aplikasi order, yang nanti akan diproses untuk ke aplikasi logistic untuk menghitung ongkos kirim, dan ke aplikasi payment gateway untuk diproses pembayarannnya
+
+** Diagram RPC (Remote Procedure Call)
+
+** Perubahan Kasus **
+- Misal pada kasus ini, kita ingin menambahkan satu aplikasi untuk mendeteksi penipuan, sehingga kita ingin menambahkan aplikasi fraud detection
+- Proses pengecekan penipuan dilakukan ketika order dibuat, sehingga misal saja jika terjadi fraud order bisa dibatalkan secara otomatis
+- Pada kasus ini data order akan dikirim ke aplikasi fraud detection
+- Semakin banuak interaksi yang dilakukan oleh aplikasi, maka akan semakin kompleks, dan si pengirim harus menambah mekanisme untuk mengirim data ke apliasi lainnya lagi
+
+** Diagram RPC (Remote Procedure Call)
+
+** Pengenalan Publish Subscribe **
+- RPC adalah mekanisme komunikasi dimana pengirim menentukan siapa yang menerima data
+- Selain RPC, terdapat mekanisme berkomunikasi bernama Massaging atau lebih dikenal dengan Publish/Subscribe
+- Mekanisme Messaging berbeda dengan RPC, dalam Massaging pengirim tidak menentukan siapa yang menerima data, melainkan pengirim akan mengirim data ke perantara (Message Broker)
+- Seluruh penerima data kaan mengambil data langsung dari perantara (Message Broker)
+- Dengan begitu, ketika ada penerima data baru, pengirim data tidak harus tahu, karena tugas pengirim data hanya mengirim ke perantara (Message Broker)
+
+** Diagram Messaging **
+
+** Keuntungan Menggunakan Messaging **
+- Dengan menggunakan komunikasi Messaging, pengirim tidak perlu tahu kompleksitas yang akan dilakukan oleh penerima data
+- Misal penerima datanya lambat atau jumlah penerima data nya bertambah
+- Setiap terjadi perubahan jumlah penerima data, maka pengirim tidak pelru tahu lagi
+- Otomatis ini akan cepat, karena hanya mengirim data ke Messaging saja, dibandingkan dengan RPC yang mengirim data ke banyak aplikasi
+
+** Diagram Messaging 2 **
+
+** Kekurangan Menggunakan Messaging **
+- Tidak realtime seperti RPC, artinya bisa terdapat delay (jeda waktu) data bisa konsisten dari pengirim data, sampai data diterima oleh penerima
+- Ketika terjadi kegagalan penerimaan data, pengirim tidak akan tahu, oleh karena itu penerima harus memiliiki kemampuan untuk melakukan retry (mencoba ulang) atau memberi tahu pengirim bahwa penerima gagal memproses data

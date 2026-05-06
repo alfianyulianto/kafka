@@ -1,0 +1,22 @@
+** Consumer **
+- Consumer adalah aplikasi yang membaca/menerima data dari Kafka
+- Pada kasus sebelumnya, aplikasi Logistic dan Payment adalah Consumer untuk Message Order
+- Membaca data dari Kafka akan dilakukan secara berurutan dari nomor Message paling awal sampai paling akhir
+
+** Diagram Consumer **
+
+** Console Consumer **
+- Kafka juga menyediakan Console Consumer, yaitu aplikasi consumer sederhana berbasis terminal
+- Kita bisa mencoba membaca data dari Topic menggunakan aplikasi kafka-console-consumer.sh
+- kafka-console-consumer.sh  --bootstrap-server <host:port> --topic <string> --from-beginning
+- Jika kita tidak menambahkan --form-beginnig maka akan mebaca data dari akhir artinya jika ada data yang baru masuk akan dibaca dahulu
+
+** Publisher Subscriber **
+- Ketika kita mengirim lagi data ke Topic yang sedang dibaca oleh Consumer, secara otomatis data akan dibaca oleh Consumer
+- Sehingga kita tidak perlu menjalankan ulang aplikasi Consumer dari awal lagi
+
+
+** NOTE **
+- Data akan dibaca secara berurutan dari awal sampai akhir, tapi kita bisa membaca data tidak berurutan atau dikenal denfgan istilah Offset yang nanti akan dibahas di materi tersendiri
+
+- Ketika kita menjalankan consumer dan tidak ada data maka aplikasi akan berhenti, tapi ketika kita mengirimkan lagi data ke topic yang sama dengan consumer maka consumer akan langsung membaca datanya

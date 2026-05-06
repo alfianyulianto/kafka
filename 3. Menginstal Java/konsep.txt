@@ -1,0 +1,14 @@
+** Kenapa Butuh Java **
+- Kafka adalah aplikasi yang dibuat menggunakan Java, oleh karena itu, kita perlu menginstall Java terlebih dahulu sebelum menginstall Kafka
+- Sebelum menginstall Java, kita terlebih dahulu harus tahu versi Java yang digunakan oleh Apache Kafka
+- Kita bisa lihat di halaman berikut :
+- https://kafka.apache.org/42/operations/java-version/
+
+** Eclipse Temurin **
+- Java adalah teknologi yang OpenSource, untuk menginstall Java, kita harus menginstall aplikasi yang bernama JDK (Java Development Kit)
+- JDK ada yang berbayar dan ada yang gratis, kita akan menggunakan JDK yang gratis yaitu OpenJDK yang dibuat oleh Eclipse Temurin
+- Kita bisa lihat versi yang masih disupport dihalaman ini :
+- https://endoflife.date/eclipse-temurin
+- Dan setelah tahu versi nya, kita bisa download di halaman ini :
+- https://adoptium.net/temurin/releases/
+

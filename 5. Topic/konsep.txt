@@ -1,0 +1,23 @@
+** Topic **
+- Saat kita mengirim data ke Kafka, kita harus mengirim data tersebut ke Topic
+- Topic mirip Table di Database, dimana digunakan untuk menyimpan data yang dikirim oleh pengirim data
+
+** Diagram Topic **
+
+** Log **
+- Data di topic disimpan dalam format Log
+- Apa itu Log? Log adalah cara menyimpan yang paling sederhana, yaitu append-only (hanya bertambah), berurutan sesuai dengan urutan data masuk
+- Setiap data kita simpan di dalam topic, maka data akan bertambah pada urutan terakhir
+- Hal ini membuat proses penyimpanan data ke Kafka sangat cepat, karena hanya menyimpan data di bagian akhir saja
+
+** Diagram Topic Log **
+
+** Membuat Topic **
+- Untuk membuat topic, kita bisa menggunakan file bin/kafka-topic.sh atau bin/windows/kafka-topic.sh
+- kafka-topics.sh --bootstrap-server <connection-string>:<port> --create --topic <string>
+
+** Melihat Topic **
+- kafka-topic.sh --bootstrap-server <connection-string>:<port> --list
+
+** Menghapus Topic **
+- kafka-topic.sh --bootstrap-server <connection-string>:<port> --delete --topic <string>
